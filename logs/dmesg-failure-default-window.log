@@ -1,0 +1,120 @@
+[  693.261326] morse micro driver registration. Version 0-rel_mm6108_2_3_0_2026_Nov_08
+[  693.261350] channelization_scheme = 3 (IEEE802.11-REVmf)
+[  693.261463] Overriding the device tree MaxClockSpeed=1(MHz) with the provided MaxClockSpeed=1(MHz)
+[  693.261530] morse_spi spi1.0: morse_of_probe: Reading gpio pins configuration from device tree
+[  693.261727] Resetting Morse Chip
+[  693.281757] Done
+[  694.348707] uaccess char driver major number is 508
+[  694.348974] morse_io: Device node '/dev/morse_io' created successfully
+[  694.349806] morse_spi spi1.0: Loaded firmware from morse/mm6108.bin, size 480568, crc32 0x70f1415e
+[  694.349867] morse_spi spi1.0: Loaded BCF from morse/bcf_HC01P-V2.bin, size 1113, crc32 0x31300b81
+[  694.413382] MORSE SPI ACK DEBUG: first=0xff current=unexpected response
+[  694.413394] morse_spi_find_data_ack failed
+[  694.413396] morse_spi_cmd53_write failed
+[  694.413401] morse_spi spi1.0: spi: cmd53_write fn=2 0x00000000:15 r=0x10050002 b=0x00100002 (ret:-71)
+[  694.413407] morse_spi spi1.0: morse_spi_dm_write failed -71
+[  694.446487] MORSE SPI ACK DEBUG: first=0x00 current=unexpected response
+[  694.446493] morse_spi_find_data_ack failed
+[  694.446495] morse_spi_cmd53_write failed
+[  694.446497] morse_spi spi1.0: spi: cmd53_write fn=1 0x00004050:4 r=0x10050002 b=0x00100002 (ret:-71)
+[  694.446502] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  695.008294] MORSE SPI ACK DEBUG: first=0x00 current=unexpected response
+[  695.008301] morse_spi_find_data_ack failed
+[  695.008302] morse_spi_cmd53_write failed
+[  695.008305] morse_spi spi1.0: spi: cmd53_write fn=1 0x0000406c:4 r=0x10050002 b=0xffffffff (ret:-71)
+[  695.008310] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  695.091365] MORSE SPI ACK DEBUG: first=0x00 current=unexpected response
+[  695.091369] morse_spi_find_data_ack failed
+[  695.091370] morse_spi_cmd53_write failed
+[  695.091372] morse_spi spi1.0: spi: cmd53_write fn=1 0x0000807c:4 r=0x10050002 b=0xffffffff (ret:-71)
+[  695.091375] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  695.166281] MORSE SPI ACK DEBUG: first=0x00 current=unexpected response
+[  695.166285] morse_spi_find_data_ack failed
+[  695.166286] morse_spi_cmd53_write failed
+[  695.166288] morse_spi spi1.0: spi: cmd53_write fn=1 0x00002008:4 r=0x10010002 b=0xffffffff (ret:-71)
+[  695.166291] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  695.209288] MORSE SPI ACK DEBUG: first=0x00 current=unexpected response
+[  695.209291] morse_spi_find_data_ack failed
+[  695.209292] morse_spi_cmd53_write failed
+[  695.209294] morse_spi spi1.0: spi: cmd53_write fn=1 0x0000200c:4 r=0x10010002 b=0xffffffff (ret:-71)
+[  695.209297] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  695.286279] MORSE SPI ACK DEBUG: first=0x00 current=unexpected response
+[  695.286284] morse_spi_find_data_ack failed
+[  695.286285] morse_spi_cmd53_write failed
+[  695.286287] morse_spi spi1.0: spi: cmd53_write fn=1 0x0000805c:4 r=0x10050002 b=0xffffffff (ret:-71)
+[  695.286290] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  695.329301] MORSE SPI ACK DEBUG: first=0x00 current=unexpected response
+[  695.329310] morse_spi_find_data_ack failed
+[  695.329315] morse_spi_cmd53_write failed
+[  695.329321] morse_spi spi1.0: spi: cmd53_write fn=1 0x00004000:4 r=0x10050002 b=0xffffffff (ret:-71)
+[  695.329333] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  695.340513] MORSE SPI ACK DEBUG: first=0x00 current=unexpected response
+[  695.340521] morse_spi_find_data_ack failed
+[  695.340526] morse_spi_cmd53_write failed
+[  695.340532] morse_spi spi1.0: spi: cmd53_write fn=1 0x00004d40:4 r=0x10050002 b=0xffffffff (ret:-71)
+[  695.340544] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  695.373646] MORSE SPI ACK DEBUG: first=0x00 current=unexpected response
+[  695.373655] morse_spi_find_data_ack failed
+[  695.373660] morse_spi_cmd53_write failed
+[  695.373667] morse_spi spi1.0: spi: cmd53_write fn=1 0x00004050:4 r=0x10050002 b=0xffffffff (ret:-71)
+[  695.373679] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  695.936496] morse_spi_find_data_ack failed
+[  695.936507] morse_spi_cmd53_write failed
+[  695.936514] morse_spi spi1.0: spi: cmd53_write fn=1 0x0000406c:4 r=0x10050002 b=0xffffffff (ret:-71)
+[  695.936529] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  696.019649] morse_spi_find_data_ack failed
+[  696.019657] morse_spi_cmd53_write failed
+[  696.019664] morse_spi spi1.0: spi: cmd53_write fn=1 0x0000807c:4 r=0x10050002 b=0xffffffff (ret:-71)
+[  696.019676] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  696.094385] morse_spi_find_data_ack failed
+[  696.094394] morse_spi_cmd53_write failed
+[  696.094400] morse_spi spi1.0: spi: cmd53_write fn=1 0x00002008:4 r=0x10010002 b=0xffffffff (ret:-71)
+[  696.094413] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  696.137522] morse_spi_find_data_ack failed
+[  696.137528] morse_spi_cmd53_write failed
+[  696.137532] morse_spi spi1.0: spi: cmd53_write fn=1 0x0000200c:4 r=0x10010002 b=0xffffffff (ret:-71)
+[  696.137538] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  696.214325] morse_spi_find_data_ack failed
+[  696.214331] morse_spi_cmd53_write failed
+[  696.214334] morse_spi spi1.0: spi: cmd53_write fn=1 0x0000805c:4 r=0x10050002 b=0xffffffff (ret:-71)
+[  696.214341] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  696.257305] morse_spi_find_data_ack failed
+[  696.257310] morse_spi_cmd53_write failed
+[  696.257313] morse_spi spi1.0: spi: cmd53_write fn=1 0x00004000:4 r=0x10050002 b=0xffffffff (ret:-71)
+[  696.257320] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  696.268496] morse_spi_find_data_ack failed
+[  696.268501] morse_spi_cmd53_write failed
+[  696.268504] morse_spi spi1.0: spi: cmd53_write fn=1 0x00004d40:4 r=0x10050002 b=0xffffffff (ret:-71)
+[  696.268511] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[  696.268516] morse_spi spi1.0: morse_firmware_prepare failed: -5
+[  696.268890] morse_spi_probe: probe failed (ret:-5)
+[  696.268896] morse_spi spi1.0: probe with driver morse_spi failed with error -5
+[ 3876.785370] morse micro driver registration. Version 0-rel_mm6108_2_3_0_2026_Nov_08
+[ 3876.785400] channelization_scheme = 3 (IEEE802.11-REVmf)
+[ 3876.785533] Overriding the device tree MaxClockSpeed=1(MHz) with the provided MaxClockSpeed=1(MHz)
+[ 3876.785608] morse_spi spi1.0: morse_of_probe: Reading gpio pins configuration from device tree
+[ 3876.785833] Resetting Morse Chip
+[ 3876.805909] Done
+[ 3877.860210] uaccess char driver major number is 508
+[ 3877.860491] morse_io: Device node '/dev/morse_io' created successfully
+[ 3877.861307] morse_spi spi1.0: Loaded firmware from morse/mm6108.bin, size 480568, crc32 0x70f1415e
+[ 3877.861362] morse_spi spi1.0: Loaded BCF from morse/bcf_HC01P-V2.bin, size 1113, crc32 0x31300b81
+[ 3877.924960] MORSE SPI ACK DEBUG: first=0xff current=unexpected response
+[ 3877.924973] morse_spi_find_data_ack failed
+[ 3877.924975] morse_spi_cmd53_write failed
+[ 3877.924979] morse_spi spi1.0: spi: cmd53_write fn=2 0x00000000:15 r=0x10050002 b=0x00100002 (ret:-71)
+[ 3877.924987] morse_spi spi1.0: morse_spi_dm_write failed -71
+[ 3877.958176] MORSE SPI ACK DEBUG: first=0x00 current=unexpected response
+[ 3877.958185] morse_spi_find_data_ack failed
+[ 3877.958188] morse_spi_cmd53_write failed
+[ 3877.958192] morse_spi spi1.0: spi: cmd53_write fn=1 0x00004050:4 r=0x10050002 b=0x00100002 (ret:-71)
+[ 3877.958197] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[ 3878.519885] MORSE SPI ACK DEBUG: first=0x00 current=unexpected response
+[ 3878.519896] morse_spi_find_data_ack failed
+[ 3878.519897] morse_spi_cmd53_write failed
+[ 3878.519901] morse_spi spi1.0: spi: cmd53_write fn=1 0x0000406c:4 r=0x10050002 b=0xffffffff (ret:-71)
+[ 3878.519906] morse_spi spi1.0: morse_spi_reg32_write failed (errno=-71)
+[ 3878.603065] MORSE SPI ACK DEBUG: first=0x00 current=unexpected response
+[ 3878.603071] morse_spi_find_data_ack failed
+[ 3878.603072] morse_spi_cmd53_write failed
+[ 3878.603075] morse_spi spi1.0: spi: cmd53_write fn=1 0x0000807c:4 r=0x10050002 b=0xffffffff (ret:-71)

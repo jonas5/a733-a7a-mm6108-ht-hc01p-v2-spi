@@ -1,0 +1,69 @@
+diff --git a/spi.c b/spi.c
+index eff4dba..31d6d11 100644
+--- a/spi.c
++++ b/spi.c
+@@ -180,7 +180,7 @@ MODULE_PARM_DESC(spi_inter_block_delay_bytes, "SPI inter block delay in number o
+  * Status bytes appended to CMD53 writes to the chip, to give the chip enough clock cycles to
+  * emit the response token. May need to be increased when using old (4.x) kernels.
+  */
+-static uint spi_post_write_status_bytes = 4;
++static uint spi_post_write_status_bytes = 16;
+ module_param(spi_post_write_status_bytes, uint, 0644);
+ MODULE_PARM_DESC(spi_post_write_status_bytes,
+ 		 "Status bytes appended after a byte-mode CMD53 write");
+@@ -508,8 +508,14 @@ static u8 *morse_spi_find_data_ack(struct morse_spi *mspi, u8 *data, u8 *end)
+ 	return cp;
+ 
+ exit:
+-	MORSE_PR_ERR(FEATURE_ID_SPI, "%s failed\n", __func__);
+-	return NULL;
++    pr_err_ratelimited(
++        "MORSE SPI ACK DEBUG: first=0x%02x current=%s\n",
++        data < end ? data[0] : 0,
++        cp < end ? "unexpected response" : "all FF/no response"
++    );
++
++    MORSE_PR_ERR(FEATURE_ID_SPI, "%s failed\n", __func__);
++    return NULL;
+ }
+ 
+ static int morse_spi_crc_verify(u8 *data, u32 data_size)
+@@ -756,7 +762,7 @@ static int morse_spi_cmd53_write(struct morse_spi *mspi, u8 fn, u32 address, u8
+ 		if (block)
+ 			cp += mspi->inter_block_delay_bytes;
+ 		else
+-			cp += spi_post_write_status_bytes;
++			cp += max_t(u32, spi_post_write_status_bytes, mspi->inter_block_delay_bytes);
+ 	}
+ 
+ 	if (enable_ext_xtal_init) {
+@@ -1586,8 +1592,6 @@ static int morse_spi_probe(struct spi_device *spi)
+ 	 */
+ #ifdef SPI_CONTROLLER_ENABLE_CS_GPIOD
+ 	spi->controller->flags |= SPI_CONTROLLER_ENABLE_CS_GPIOD;
+-#else
+-#warning "SPI_CONTROLLER_ENABLE_CS_GPIOD macro not defined"
+ #endif
+ #endif
+ 	morse_spi_xfer_init(mspi);
+@@ -1895,6 +1899,8 @@ static void morse_spi_gpio_pin_init(unsigned int pin)
+ 
+ static void morse_spi_gpio_set(unsigned int pin, int val)
+ {
++	struct gpio_desc *desc = gpio_to_desc(pin);
++
+ 	usleep_range(GPIO_SLEEP_MIN, GPIO_SLEEP_MAX);
+ 
+ 	if (gpio_get_value_cansleep(pin) == val) {
+@@ -1903,7 +1909,10 @@ static void morse_spi_gpio_set(unsigned int pin, int val)
+ 		return;
+ 	}
+ 
+-	gpio_set_value_cansleep(pin, val);
++	if (desc)
++		gpiod_set_value_cansleep(desc, val);
++	else
++		gpio_set_value(pin, val);
+ 
+ 	if (pin != RK3288_PIN_RST && gpio_get_value_cansleep(pin) != val) {
+ 		MORSE_PR_ERR(FEATURE_ID_SPI,

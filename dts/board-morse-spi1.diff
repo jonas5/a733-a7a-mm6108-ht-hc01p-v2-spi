@@ -1,0 +1,64 @@
+--- /tmp/orig.dts	2026-12-31 22:33:34.432076539 +0000
++++ /tmp/live.dts	2026-12-31 22:33:34.362032676 +0000
+@@ -2468,12 +2468,17 @@
+ 	};
+ 
+ 	chosen {
+-		bootargs = "earlycon=uart8250,mmio32,0x2500000 console=tty1 console=ttyS0,115200 loglevel=7 cpuidle.off=1";
++		linux,uefi-mmap-desc-ver = <0x01>;
++		linux,uefi-mmap-desc-size = <0x30>;
++		linux,uefi-mmap-size = <0x1260>;
++		linux,uefi-mmap-start = <0x02 0x376c0040>;
++		linux,uefi-system-table = <0x02 0x3ffe0018>;
++		bootargs = "BOOT_IMAGE=/vmlinux-7.4.0-sun60iw2 root=UUID=4898241f-587f-4ccf-97f0-712be4a97e46 rootwait rootdelay=1 earlycon=uart8250,mmio32,0x02500000 console=ttyS0,115200 console=tty2 loglevel=7 cma=256M net.ifnames=0 regulator_ignore_unused clk_ignore_unused cpuidle.off=1 nohz=off video=efifb:off deferred_probe_timeout=5 noresume";
+ 		stdout-path = "/soc@3000000/serial@2500000:115200n8";
+ 		linux,initrd-start = <0x00 0x00>;
+ 		linux,initrd-end = <0x00 0x00>;
+ 		rng-seed;
+-		kaslr-seed;
++		kaslr-seed = <0x00 0x00>;
+ 	};
+ 
+ 	memory@40000000 {
+@@ -3155,6 +3160,13 @@
+ 			gpio-line-names = [00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 50 49 4e 5f 37 00 50 49 4e 5f 31 31 00 00 00 00 00 00 00 00 50 49 4e 5f 38 00 50 49 4e 5f 31 30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 50 49 4e 5f 32 34 00 50 49 4e 5f 32 33 00 50 49 4e 5f 31 39 00 50 49 4e 5f 32 31 00 50 49 4e 5f 32 36 00 00 50 49 4e 5f 32 38 00 50 49 4e 5f 32 37 00 00 00 50 49 4e 5f 33 32 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 50 49 4e 5f 35 00 50 49 4e 5f 33 00 50 49 4e 5f 31 36 00 50 49 4e 5f 31 38 00 00 00 00 00 00 00 50 49 4e 5f 31 32 00 50 49 4e 5f 33 36 00 50 49 4e 5f 33 35 00 50 49 4e 5f 33 38 00 50 49 4e 5f 34 30 00 50 49 4e 5f 32 39 00 50 49 4e 5f 33 31 00 50 49 4e 5f 33 33 00 50 49 4e 5f 33 37 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00];
+ 			phandle = <0x4a>;
+ 
++			spi1_pins {
++				pins = "PD10\0PD11\0PD12\0PD13";
++				function = "spi1";
++				allwinner,drive = <0x01>;
++				phandle = <0x200>;
++			};
++
+ 			ledc-pe-pin {
+ 				pins = "PE4";
+ 				function = "ledc";
+@@ -6570,6 +6582,8 @@
+ 		};
+ 
+ 		spi@2541000 {
++			pinctrl-names = "default";
++			pinctrl-0 = <0x200>;
+ 			#address-cells = <0x01>;
+ 			#size-cells = <0x00>;
+ 			compatible = "allwinner,sunxi-spi-v1.4";
+@@ -6583,7 +6597,17 @@
+ 			dmas = <0x3f 0x18 0x3f 0x18>;
+ 			dma-names = "tx\0rx";
+ 			sunxi,spi-num-cs = <0x01>;
+-			status = "disabled";
++			status = "okay";
++
++			mm6108@0 {
++				compatible = "morsemicro,mm6108-spi";
++				reg = <0x00>;
++				spi-max-frequency = <0x989680>;
++				reset-gpios = <0x4a 0x0a 0x05 0x00>;
++				spi-irq-gpios = <0x47 0x00 0x0a 0x00>;
++				power-gpios = <0x4a 0x09 0x16 0x00 0x4a 0x03 0x0e 0x00>;
++				status = "okay";
++			};
+ 		};
+ 
+ 		spi@2542000 {

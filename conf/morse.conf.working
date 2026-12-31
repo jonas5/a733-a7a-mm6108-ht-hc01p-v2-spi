@@ -1,0 +1,4 @@
+# HT-HC01P v2 (MM6108) on SPI (Cubie A7A / sun60iw2)
+# Workaround/fix for CMD53 write data-ACK timeout on GPIO SPI:
+# increase post-write response window.
+options morse bcf=bcf_HC01P-V2.bin enable_ext_xtal_init=1 spi_clock_speed=1000000 spi_post_write_status_bytes=64 spi_inter_block_delay_bytes=64

@@ -1,0 +1,43 @@
+[ 3888.648164] uaccess char driver major number is 508
+[ 3888.648411] morse_io: Device node '/dev/morse_io' created successfully
+[ 3888.649225] morse_spi spi1.0: Loaded firmware from morse/mm6108.bin, size 480568, crc32 0x70f1415e
+[ 3888.649278] morse_spi spi1.0: Loaded BCF from morse/bcf_HC01P-V2.bin, size 1113, crc32 0x31300b81
+[ 3892.452043] morse_spi spi1.0: Driver loaded with kernel module parameters
+[ 3892.452066] morse_spi spi1.0:     enable_pre_assoc_ps                     : N
+[ 3892.452080] morse_spi spi1.0:     slow_clock_mode                         : 0
+[ 3892.452089] morse_spi spi1.0:     enable_1mhz_probes                      : Y
+[ 3892.452098] morse_spi spi1.0:     enable_sched_scan                       : Y
+[ 3892.452106] morse_spi spi1.0:     enable_hw_scan                          : Y
+[ 3892.452114] morse_spi spi1.0:     enable_pv1                              : N
+[ 3892.452122] morse_spi spi1.0:     enable_page_slicing                     : N
+[ 3892.452130] morse_spi spi1.0:     log_modparams_on_boot                   : Y
+[ 3892.452138] morse_spi spi1.0:     enable_mcast_rate_control               : N
+[ 3892.452146] morse_spi spi1.0:     enable_mcast_whitelist                  : Y
+[ 3892.452155] morse_spi spi1.0:     ocs_type                                : 1
+[ 3892.452162] morse_spi spi1.0:     enable_fno                              : N
+[ 3892.452170] morse_spi spi1.0:     enable_wiphy                            : N
+[ 3892.452178] morse_spi spi1.0:     enable_auto_mpsw                        : Y
+[ 3892.452188] morse_spi spi1.0:     duty_cycle_probe_retry_threshold        : 2500
+[ 3892.452196] morse_spi spi1.0:     duty_cycle_mode                         : 0
+[ 3892.452204] morse_spi spi1.0:     enable_auto_duty_cycle                  : Y
+[ 3892.452213] morse_spi spi1.0:     dhcpc_lease_update_script               : /morse/scripts/dhcpc_update.sh
+[ 3892.452222] morse_spi spi1.0:     enable_ibss_probe_filtering             : Y
+[ 3892.452230] morse_spi spi1.0:     enable_dhcpc_offload                    : N
+[ 3892.452238] morse_spi spi1.0:     enable_arp_offload                      : N
+[ 3892.452246] morse_spi spi1.0:     enable_bcn_change_seq_monitor           : N
+[ 3892.452254] morse_spi spi1.0:     enable_cac                              : N
+[ 3892.452263] morse_spi spi1.0:     enable_amsdu_override                   : -1
+[ 3892.452272] morse_spi spi1.0:     max_mc_frames                           : -1
+[ 3892.452280] morse_spi spi1.0:     tx_max_power_mbm                        : 0
+[ 3892.452288] morse_spi spi1.0:     enable_twt                              : Y
+[ 3892.452296] morse_spi spi1.0:     enable_mac80211_connection_monitor      : N
+[ 3892.452304] morse_spi spi1.0:     enable_airtime_fairness                 : 0
+[ 3892.452312] morse_spi spi1.0:     max_aggregation_count                   : 0
+[ 3892.452320] morse_spi spi1.0:     max_rate_tries                          : 1
+[ 3892.452328] morse_spi spi1.0:     max_rates                               : 4
+[ 3892.452337] morse_spi spi1.0:     country                                 : AU
+[ 3892.452345] morse_spi spi1.0:     enable_cts_to_self                      : N
+[ 3892.452353] morse_spi spi1.0:     enable_rts_8mhz                         : N
+[ 3892.452361] morse_spi spi1.0:     enable_trav_pilot                       : Y
+[ 3892.452368] morse_spi spi1.0:     enable_sgi_rc                           : Y
+[ 3892.452376] morse_spi spi1.0:     enable_mbssid_ie                        : N

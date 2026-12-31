@@ -1,0 +1,1 @@
+options morse bcf=bcf_HC01P-V2.bin enable_ext_xtal_init=1 spi_clock_speed=1000000
