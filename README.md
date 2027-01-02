@@ -45,6 +45,23 @@ This made the device probe successfully on the affected board (`wlan1` / phy6).
 > was required. The patch is the right direction; the default may need to be
 > larger for MM610x/ext-xtal GPIO-SPI setups.
 
+## A7A 40-pin GPIO wiring
+
+Verified against `dts/board-live.dts` (`gpio-line-names` on `&pio` `0x4a` / `&r_pio` `0x47` and the live `mm6108@0` node):
+
+| Signal | A7A GPIO | Physical pin | Function |
+|---|---|---|---|
+| SPI MOSI | `PD12` | 19 | Data A7A → MM6108 |
+| SPI MISO | `PD13` | 21 | Data MM6108 → A7A |
+| SPI CLK | `PD11` | 23 | SPI clock |
+| SPI CS0 | `PD10` | 24 | Chip select |
+| RESET | `PK5` | 29 | Radio reset |
+| IRQ | `PL10` | 22 | Radio interrupt |
+| WAKE / Power control 1 | `PJ22` | 5 | GPIO control |
+| BUSY / Power control 2 | `PD14` | 26 | GPIO control |
+| 3.3V | `3.3V` | 1 or 17 | Power |
+| GND | `GND` | 6, 9, 14, 20, 25, 30, 34 or 39 | Ground |
+
 ## Reproduce
 
 See [`docs/repro-steps.md`](docs/repro-steps.md). **This board boots via UEFI**
