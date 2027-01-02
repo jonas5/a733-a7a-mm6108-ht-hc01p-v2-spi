@@ -152,3 +152,57 @@ sudo depmod -a
 | **Orange Pi 4 Pro** A733 12GB LPDDR5 | [View on Amazon UK](https://link.amazon/B0bywWlQg) | [View on AliExpress](https://www.aliexpress.com/item/1005010627145643.html) |
 | **Banana Pi BPI-M8A** Allwinner A733 (64GB eMMC / 4GB) | [View on Amazon UK](https://link.amazon/B03AXIbgG) | [View on AliExpress](https://s.click.aliexpress.com/e/_c4SgEV6Z) |
 | **Banana Pi BPI-M8B** Allwinner A733 (16MB SPI NOR Flash) | [View on Amazon UK](https://link.amazon/B0favOOJ0) | [View on AliExpress](https://s.click.aliexpress.com/e/_c4SgEV6Z) |
+
+---
+
+## Intended Use, Safety-Critical Applications & Commercial Engineering
+
+### Community Development & Feasibility Scope
+
+This project provides experimental Linux kernel configurations, bootloader integrations, and operating-system images primarily intended for personal use, education, research, community development, and initial hardware feasibility evaluation.
+
+The publicly maintained configurations focus on general-purpose single-board computers. Safety-critical CAN-based control, GNSS/IMU navigation integration, and `PREEMPT_RT` flight-control functionality are outside the project's supported and validated scope. General-purpose upstream kernel drivers may be included for community and development purposes.
+
+### Commercial & Industrial Engineering
+
+The project's publicly available source code remains governed by its respective open-source licenses, including all applicable rights concerning commercial use, modification, and redistribution.
+
+However, commercial deployment does **not** constitute an entitlement to engineering assistance, dedicated development, production validation, or ongoing maintenance from the project maintainer. The following services are available only through separately negotiated commercial engineering arrangements:
+
+- Customer-specific SoM and carrier-board enablement
+- OEM/ODM hardware integration and BSP customization
+- Dedicated kernel and firmware development
+- Industrial graphics and multimedia integration
+- Production qualification and regression testing
+- Security maintenance and long-term software support
+- Contractual support commitments and service-level agreements
+
+Hardware manufacturers and commercial integrators interested in technical evaluation or engineering collaboration are welcome to contact the maintainer via **[commercial.raccoon.ing](https://commercial.raccoon.ing/#contact)** (or `support@raccoon.ing`).
+
+### Safety-Critical and High-Reliability Applications
+
+> [!CAUTION]
+> These experimental builds have **not** been developed, validated, or certified for safety-critical or high-reliability operation.
+
+The maintainer does **not** certify customer products, issue regulatory or safety approvals, or provide formal compliance sign-off (e.g., safety, medical, rail, or aviation certification). Engineering and BSP support can be provided to help prepare a product for commercial support, but **certification, testing, and regulatory compliance remain the sole responsibility of the manufacturer/integrator**. The project does not provide safety assurance, certification, or engineering support for applications involving:
+
+- Medical or life-support equipment
+- Railway control and signaling
+- Aviation and aerospace systems
+- Nuclear facilities or critical infrastructure
+- Military or defense systems
+- Weapons systems
+- UAVs, drones, or autonomous flight-control systems
+
+These configurations must not be represented as certified, fault-tolerant, or suitable for safety-critical deployment. Any organization independently adapting the software for regulated applications is responsible for its own engineering validation, regulatory compliance, risk assessment, and applicable licensing obligations.
+
+### Upstream Open-Source Licensing
+
+Linux kernel components, U-Boot, and third-party GPL, MIT, BSD, and other licensed software retain their respective upstream licensing terms. Nothing in this policy modifies, supersedes, or restricts rights granted under those licenses. See [LICENSE](LICENSE) for further information.
+
+> [!WARNING]
+> ## Warranty & Liability Disclaimer
+>
+> **THE SOFTWARE, BOOTLOADERS, KERNEL BUILDS, DEVICE TREES, AND DISK IMAGES IN THIS REPOSITORY ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED**, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+>
+> These builds are experimental and actively developed for Allwinner A733 hardware. **Flashing bootloaders, kernels, or images carries inherent risk** (including boot failure, hardware damage, or data loss). **Use entirely at your own risk** — always back up your data before flashing. In no event shall the authors or contributors be liable for any claim, damages, or other liability arising from the use of these files.
