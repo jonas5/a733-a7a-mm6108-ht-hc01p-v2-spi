@@ -39,9 +39,9 @@ spi@2541000 {
         compatible = "morsemicro,mm6108-spi";
         reg = <0x00>;
         spi-max-frequency = <10000000>; /* 10 MHz max; driver was run at 1 MHz for bring-up */
-        reset-gpios = <&pio 0x0a 0x05 0x00>;   /* PA10 active-low */
-        spi-irq-gpios = <&r_pio 0x00 0x0a 0x00>; /* PL0 */
-        power-gpios = <&pio 0x09 0x16 0x00 &pio 0x03 0x0e 0x00>;
+        reset-gpios = <&pio 0x0a 0x05 0x00>;   /* PK5 (PIN_29) */
+        spi-irq-gpios = <&r_pio 0x00 0x0a 0x00>; /* PL10 (PIN_22) */
+        power-gpios = <&pio 0x09 0x16 0x00 &pio 0x03 0x0e 0x00>; /* PJ22 (PIN_5), PD14 (PIN_26) */
         status = "okay";
     };
 };
@@ -56,9 +56,9 @@ enabled with the PD10-PD13 pinmux.)
 - `compatible`: `morsemicro,mm6108-spi`
 - `reg`: `0` (spi1.0)
 - `spi-max-frequency`: `10000000` (10 MHz; bring-up used `spi_clock_speed=1000000` module param)
-- `reset-gpios`: `0x4a 0x0a 0x05 0x00` (pio PA10)
-- `spi-irq-gpios`: `0x47 0x00 0x0a 0x00` (r_pio PL0)
-- `power-gpios`: `0x4a 0x09 0x16 0x00 0x4a 0x03 0x0e 0x00` (pio PA9/PA3)
+- `reset-gpios`: `0x4a 0x0a 0x05 0x00` (`&pio` PK5, header pin 29)
+- `spi-irq-gpios`: `0x47 0x00 0x0a 0x00` (`&r_pio` PL10, header pin 22)
+- `power-gpios`: `0x4a 0x09 0x16 0x00 0x4a 0x03 0x0e 0x00` (`&pio` PJ22 pin 5 / PD14 pin 26)
 - SPI1 pins: `PD10 PD11 PD12 PD13`, function `spi1`
 
 ## Applying
